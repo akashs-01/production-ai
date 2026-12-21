@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Production Streaming LLM API</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">⚡</div>
+        <div>
+          <h1>Production Streaming LLM API</h1>
+          <p class="subtitle">FastAPI · SSE Streaming · Retry · Rate Limiting</p>
+        </div>
+      </div>
+
+      <div class="status-pill" id="statusPill" data-state="idle">
+        <span class="status-dot"></span>
+        <span id="statusText">Ready</span>
+      </div>
+    </header>
+
+    <section class="controls" aria-label="Request configuration">
+      <div class="control-group api-key-group">
+        <label for="apiKeyInput">API Key <code>X-API-Key</code></label>
+        <div class="input-with-action">
+          <input
+            type="password"
+            id="apiKeyInput"
+            placeholder="Enter X-API-Key"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button
+            type="button"
+            class="icon-btn"
+            id="toggleKeyBtn"
+            title="Show or hide API key"
+            aria-label="Show or hide API key"
+          >
+            Show
+          </button>
+        </div>
+      </div>
+
+      <div class="control-group temp-group">
+        <label for="temperatureInput">
+          Temperature
+          <span class="badge" id="temperatureValue">0.7</span>
+        </label>
+        <input
+          type="range"
+          id="temperatureInput"
+          min="0"
+          max="2"
+          step="0.1"
+          value="0.7"
+        />
+      </div>
+
+      <div class="control-group mode-group">
+        <label>Response Mode</label>
+        <div class="segmented-control" role="radiogroup" aria-label="Response mode">
+          <button
+            type="button"
+            class="seg-btn active"
+            data-mode="stream"
+            role="radio"
+            aria-checked="true"
+          >
+            Stream (SSE)
+          </button>
+          <button
+            type="button"
+            class="seg-btn"
+            data-mode="standard"
+            role="radio"
+            aria-checked="false"
+          >
+            Standard JSON
+          </button>
+        </div>
+      </div>
+
+      <div class="control-actions">
+        <button type="button" class="btn btn-ghost" id="clearBtn">Clear</button>
+      </div>
+    </section>
+
+    <div class="error-banner" id="errorBanner" role="alert" hidden>
+      <span id="errorMessage"></span>
+      <button type="button" class="icon-btn" id="dismissErrorBtn" aria-label="Dismiss error">×</button>
+    </div>
+
+    <main class="chat-container" id="chatContainer" aria-live="polite">
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon" aria-hidden="true">💬</div>
+        <h2>Start a conversation</h2>
+        <p>
+          Enter your <code>X-API-Key</code>, pick a mode, and send a prompt to test
+          <code>/chat/stream</code> (SSE) or <code>/chat</code> (JSON).
+        </p>
+        <div class="suggestions">
+          <button type="button" class="chip" data-prompt="Explain FastAPI streaming responses simply.">
+            Explain SSE streaming
+          </button>
+          <button type="button" class="chip" data-prompt="Why do we use retry logic for LLM APIs?">
+            Why retry logic?
+          </button>
+          <button type="button" class="chip" data-prompt="How does sliding window rate limiting work?">
+            Rate limiting basics
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="composer-wrap">
+      <form class="composer" id="chatForm">
+        <textarea
+          id="messageInput"
+          rows="1"
+          maxlength="2000"
+          placeholder="Ask something... (Enter to send, Shift+Enter for newline)"
+          required
+        ></textarea>
+
+        <div class="composer-actions">
+          <span class="char-count" id="charCount">0 / 2000</span>
+          <button type="button" class="btn btn-danger" id="stopBtn" hidden>
+            Stop
+          </button>
+          <button type="submit" class="btn btn-primary" id="sendBtn">
+            Send
+          </button>
+        </div>
+      </form>
+    </footer>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
